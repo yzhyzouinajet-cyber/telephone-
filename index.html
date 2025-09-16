@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Téléphone interactif</title>
+  <style>
+    body {
+      background: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+    }
+
+    .phone {
+      width: 250px;
+      padding: 20px;
+      border-radius: 30px;
+      background: #222;
+      color: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .screen input {
+      width: 100%;
+      font-size: 20px;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .buttons button {
+      padding: 15px;
+      font-size: 18px;
+      border-radius: 50%;
+      border: none;
+      background: #555;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .buttons button:hover {
+      background: #777;
+    }
+
+    .call-btn {
+      width: 100%;
+      padding: 15px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 20px;
+      background: #4caf50;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .call-btn:hover {
+      background: #45a049;
+    }
+
+    .message {
+      display: none;
+      margin-top: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone">
+    <div class="screen">
+      <input type="text" id="numero" placeholder="Composez le numéro" readonly>
+    </div>
+    <div class="buttons">
+      <button onclick="ajouterNumero('1')">1</button>
+      <button onclick="ajouterNumero('2')">2</button>
+      <button onclick="ajouterNumero('3')">3</button>
+      <button onclick="ajouterNumero('4')">4</button>
+      <button onclick="ajouterNumero('5')">5</button>
+      <button onclick="ajouterNumero('6')">6</button>
+      <button onclick="ajouterNumero('7')">7</button>
+      <button onclick="ajouterNumero('8')">8</button>
+      <button onclick="ajouterNumero('9')">9</button>
+      <button onclick="ajouterNumero('*')">*</button>
+      <button onclick="ajouterNumero('0')">0</button>
+      <button onclick="ajouterNumero('#')">#</button>
+    </div>
+    <button class="call-btn" onclick="verifierNumero()">📞 Appeler</button>
+
+    <div id="message" class="message">
+      <p>🎤 Message vocal débloqué !</p>
+      <audio controls>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+  </div>
+
+  <script>
+    function ajouterNumero(n){
+      document.getElementById('numero').value += n;
+    }
+
+    function verifierNumero(){
+      const numero = document.getElementById('numero').value;
+      if(numero === "12345"){ // Ton numéro secret ici
+        document.getElementById('message').style.display = "block";
+      } else {
+        alert("Numéro incorrect !");
+        document.getElementById('numero').value = "";
+      }
+    }
+  </script>
+
+</body>
+</html>
